@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163e33">
+  <title>CoReL · Infographics as a Visual Language · ICLR 2027</title>
+  <meta name="description" content="Accepted at ICLR 2027. CoReL trains models to read and draw charts by reconstructing missing numbers, labels, and graphics from context.">
+  <meta property="og:title" content="CoReL · Infographics as a Visual Language · ICLR 2027">
+  <meta property="og:description" content="Accepted at ICLR 2027. CoReL trains models to read and draw charts by reconstructing missing elements from context.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./page.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead" id="top">
+  <a class="brand" href="#top"><img src="./assets/mark.svg" width="25" height="25" alt="">CoReL</a>
+  <nav class="page-nav" aria-label="On this page">
+    <a href="#abstract">Abstract</a>
+    <a href="#examples">Comparisons</a>
+    <a href="#results">Results</a>
+    <a href="#interactive">Examples</a>
+  </nav>
+  <details class="research-menu">
+    <summary>More Research</summary>
+    <nav aria-label="More research projects">
+      <a href="https://rayjryang.github.io/LASAGNA-Page/">LASAGNA</a>
+      <a href="https://rayjryang.github.io/LayerDecomp/">LayerDecomp</a>
+      <a href="https://rayjryang.github.io/CRATE-alpha/">CRATE-α</a>
+    </nav>
+  </details>
+</header>
+<main id="main">
+  <header class="publication" aria-labelledby="title">
+    <div class="wrap">
+      <p class="venue">Accepted at <strong>ICLR 2027</strong></p>
+      <h1 id="title">Infographics as a Visual Language:<br> <em>Learning through Context and Reconstruction</em></h1>
+      <p class="takeaway"><strong>CoReL</strong> hides parts of a chart and trains a model to reconstruct them from the numbers, text, and graphics that remain.</p>
+      <div class="people" aria-label="Authors">
+        <div class="author-row">
+          <span><a href="https://rayjryang.github.io/">Jinrui Yang</a><sup>1,3,<a href="#internship-note" aria-label="Internship note">*</a></sup></span>
+          <span><a href="https://xdeng7.github.io/xqdeng77.github.io/">Xueqing Deng</a><sup>3</sup></span>
+          <span><a href="https://yuanze-lin.me/">Yuanze Lin</a><sup>2</sup></span>
+          <span><a href="https://zhuohaol.com/">Zhuohao Li</a><sup>3</sup></span>
+        </div>
+        <div class="author-row">
+          <span>Steve Yves<sup>3</sup></span>
+          <span><a href="https://cihangxie.github.io/">Cihang Xie</a><sup>1</sup></span>
+          <span><a href="https://yuyinzhou.github.io/">Yuyin Zhou</a><sup>1</sup></span>
+          <span><a href="https://scholar.google.com/citations?user=DxPjkDoAAAAJ&amp;hl=zh-CN">Yu Tian</a><sup>3</sup></span>
+        </div>
+      </div>
+      <ul class="institutions" aria-label="Author affiliations">
+        <li><img src="./assets/ucsc.png" width="155" height="39" alt=""><span><sup>1</sup> University of California, Santa Cruz</span></li>
+        <li><img src="./assets/oxford.png" width="138" height="40" alt=""><span><sup>2</sup> University of Oxford</span></li>
+        <li><img src="./assets/hunyuan.png" width="127" height="40" alt=""><span><sup>3</sup> Tencent Hunyuan, US</span></li>
+      </ul>
+      <p class="author-note" id="internship-note">* This work was done during Jinrui Yang’s internship at Tencent Hunyuan, U.S.</p>
+      <div class="actions">
+        <!-- Activate each resource by setting its URL in page.js. -->
+        <a class="button pending" id="paper-link" role="link" aria-disabled="true"><span class="paper-icon" aria-hidden="true"></span>Paper <small>Coming soon</small></a>
+        <a class="button pending" id="hf-link" role="link" aria-disabled="true"><span class="hug" aria-hidden="true">🤗</span> Hugging Face Dataset <small>Coming soon</small></a>
+      </div>
+    </div>
+  </header>
+  <figure class="wrap overview" aria-labelledby="overview-title">
+    <div class="chart-stage" id="chart-stage">
+      <img width="960" height="684" src="./assets/leaf-area.png" fetchpriority="high" alt="Increase in leaf area by country from 2000 to 2017. The chart pairs green bars with percentages and shows a globe sprouting leaves.">
+      <span class="chart-target china" data-target="reason" aria-hidden="true"></span>
+      <span class="chart-target australia" data-target="render" aria-hidden="true"></span>
+      <span class="chart-target mexico" data-target="synth" aria-hidden="true"></span>
+      <span class="chart-target planet" data-target="synth" aria-hidden="true"></span>
+    </div>
+    <figcaption>
+      <div class="overview-heading">
+        <h2 id="overview-title">One chart, three tasks</h2>
+        <button id="replay" type="button" hidden><span aria-hidden="true">↻</span> Replay</button>
+      </div>
+      <div class="reconstructions" role="group" aria-label="Show or hide the reconstructed chart elements">
+        <button type="button" data-task="reason" aria-pressed="true" aria-controls="chart-stage" disabled>
+          <span class="task-symbol numbers" aria-hidden="true">#</span>
+          <span><strong>Numerical Reasoning</strong>Infer China’s missing value, <b>17.80%</b>, by comparing its bar with the labeled bars.</span>
+        </button>
+        <button type="button" data-task="render" aria-pressed="true" aria-controls="chart-stage" disabled>
+          <span class="task-symbol letter" aria-hidden="true">T</span>
+          <span><strong>Numerical Rendering</strong>Draw <b>5.62%</b> beside Australia’s bar, matching the other labels’ typeface, size, and color.</span>
+        </button>
+        <button type="button" data-task="synth" aria-pressed="true" aria-controls="chart-stage" disabled>
+          <span class="task-symbol graphic" aria-hidden="true">◇</span>
+          <span><strong>Contextual Synthesis</strong>Use <b>4.07%</b> to set the length of Mexico’s bar and the title to choose a fitting illustration.</span>
+        </button>
+      </div>
+      <a class="figure-link" href="./assets/teaser.png">View the paper figure <span aria-hidden="true">↗</span></a>
+    </figcaption>
+  </figure>
+  <section class="wrap motivation" aria-labelledby="motivation-title">
+    <h2 id="motivation-title">Why hide parts of a chart?</h2>
+    <div class="findings">
+      <div>
+        <h3>81%</h3>
+        <p>of the 1,250 human-labeled ChartQA test questions could be answered by reading the text alone, according to <a href="https://arxiv.org/abs/2508.04650">EncQA</a>.</p>
+      </div>
+      <div>
+        <h3>68.0% <span>≠</span> 75.8%</h3>
+        <p>A label can look right and still be wrong. In <a href="#interactive" data-demo-tab="demo-render" data-render-view="infer">this example</a>, CoReL matches the orange type but writes 68.0% where the chart says 75.8%.</p>
+      </div>
+      <div>
+        <h3>+9.48 <span>pp</span></h3>
+        <p>On <a href="#transfer">EncQA</a>, BAGEL answered more questions correctly after learning to infer missing values. Both runs used the same fine-tuning data and steps.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap paper-section" id="abstract" aria-labelledby="abstract-title">
+    <h2 id="abstract-title">Abstract</h2>
+    <div class="prose">
+      <p>Advances in multimodal models have improved chart understanding and image generation, yet it remains unclear how well these models capture the relationships that make an infographic meaningful. Infographics communicate through a visual language in which numerical values, text, and graphical elements complement and constrain one another. We introduce <strong>CoReL (Contextual Reconstruction Learning)</strong>, a data construction and pretraining recipe for learning infographic visual language through contextual reconstruction. CoReL organizes learning around three complementary tasks—<strong>Numerical Reasoning</strong>, <strong>Numerical Rendering</strong>, and <strong>Contextual Synthesis</strong>—that connect numerical meaning, visual expression, and contextual compatibility. We build <strong>InfoContext</strong>, a training corpus of 1.7M images containing 49M annotated regions, including 27M numerical-text bounding boxes and 22M graphical bounding boxes. We also introduce <strong>InfoContext-Bench</strong>, a human-annotated benchmark spanning the three tasks. Both resources will be made publicly available.</p>
+      <p>We apply CoReL to an existing unified understanding-and-generation model through element-masked reconstruction and evaluate its performance across the three tasks. This objective requires the model to comprehensively capture the visual context, particularly the relationships among the visible visual components, the text, and the masked region. Experiments reveal substantial limitations in existing public models, whereas our model consistently achieves stronger performance across all three tasks. Beyond element reconstruction, numerical-reasoning pretraining with CoReL further improves downstream chart question answering on both BAGEL and Qwen, with consistent gains across benchmarks. These results establish contextual reconstruction as an effective framework for learning infographic visual language, with benefits extending from element completion to reasoning across chart elements.</p>
+    </div>
+  </section>
+  <section class="wrap paper-section" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">How CoReL learns</h2>
+    <p class="section-description">A chart supplies its own training examples. Hide a number and the model can learn to predict its value or redraw its label. Hide a bar or an illustration and the model must use the remaining numbers and text to draw it.</p>
+    <figure class="paper-figure">
+      <a href="./assets/framework.png" aria-label="Open the full-size framework figure"><img width="3602" height="2058" src="./assets/framework.png" loading="lazy" alt="InfoContext detects text and graphical boxes. Masked regions supply text and image prediction targets for a single BAGEL backbone."></a>
+      <figcaption>We built <strong>InfoContext</strong> from 1.7 million infographics with 49 million annotated regions. One BAGEL model learns all three tasks, using the original text or pixels as the answer.</figcaption>
+    </figure>
+  </section>
+  <section class="wrap paper-section" id="examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">How do the models compare?</h2>
+    <article class="comparison" id="reason" aria-labelledby="reason-title">
+      <h3 id="reason-title">Numerical Reasoning</h3>
+      <p class="comparison-caption">Two bubble labels, A and B, are hidden. CoReL and GPT-5.5-Pro recover both percentages. Qwen3.6-27B overestimates the smaller value and underestimates the larger one.</p>
+      <div class="reason-comparison">
+        <figure>
+          <figcaption>Masked input</figcaption>
+          <a href="./assets/reason-input.png" aria-label="Enlarge Masked input example"><img src="./assets/reason-input.png" width="320" height="403" loading="lazy" alt="A bubble chart with two percentages hidden at positions A and B."></a>
+        </figure>
+        <table class="answer-comparison">
+          <caption>Predicted bubble labels</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+          <tbody>
+            <tr class="model-output"><th scope="row">CoReL</th><td>5.20%</td><td>8.50%</td></tr>
+            <tr><th scope="row">Qwen3.5-9B</th><td>8.50%</td><td>8.90%</td></tr>
+            <tr><th scope="row">Qwen3.6-27B</th><td>6.00%</td><td>8.10%</td></tr>
+            <tr><th scope="row">GPT-5.5-Pro</th><td>5.20%</td><td>8.50%</td></tr>
+            <tr><th scope="row">Reference</th><td>5.20%</td><td>8.50%</td></tr>
+          </tbody>
+        </table>
+        <figure>
+          <figcaption>Reference</figcaption>
+          <a href="./assets/reason-reference.png" aria-label="Enlarge Reference example"><img src="./assets/reason-reference.png" width="320" height="403" loading="lazy" alt="Original bubble chart showing the two values."></a>
+        </figure>
+      </div>
+      <p class="demo-link"><a href="#interactive" data-demo-tab="demo-reason">Reveal a missing value in a bar chart</a></p>
+    </article>
+    <article class="comparison" id="render" aria-labelledby="render-title">
+      <h3 id="render-title">Numerical Rendering</h3>
+      <p class="comparison-caption">In the New York mobility chart, the numbers belong inside the orange bars. CoReL restores white labels on the bars. Qwen-Image-Edit leaves several labels on gray patches, and FireRed introduces grid lines across the chart.</p>
+      <div class="model-grid">
+        <figure>
+          <figcaption>Masked input</figcaption>
+          <a href="./assets/render-input.png" aria-label="Enlarge Masked input example"><img src="./assets/render-input.png" width="352" height="284" loading="lazy" alt="Several white percentage labels inside the orange bars are covered."></a>
+        </figure>
+        <figure class="model-output">
+          <figcaption>CoReL</figcaption>
+          <a href="./assets/render-output.png" aria-label="Enlarge CoReL example"><img src="./assets/render-output.png" width="352" height="284" loading="lazy" alt="White numerical labels are drawn within the original orange bars."></a>
+        </figure>
+        <figure>
+          <figcaption>Reference</figcaption>
+          <a href="./assets/render-reference.png" aria-label="Enlarge Reference example"><img src="./assets/render-reference.png" width="352" height="284" loading="lazy" alt="Original orange bars with white labels."></a>
+        </figure>
+        <figure>
+          <figcaption>Qwen-Image-Edit-2511</figcaption>
+          <a href="./assets/render-qwen.png" aria-label="Enlarge Qwen-Image-Edit-2511 example"><img src="./assets/render-qwen.png" width="352" height="284" loading="lazy" alt="Gray patches remain at the positions of several numerical labels."></a>
+        </figure>
+        <figure>
+          <figcaption>FireRed-Image-Edit-1.1</figcaption>
+          <a href="./assets/render-firered.png" aria-label="Enlarge FireRed-Image-Edit-1.1 example"><img src="./assets/render-firered.png" width="352" height="284" loading="lazy" alt="The output retains dark patches and adds grid lines across the chart."></a>
+        </figure>
+        <figure>
+          <figcaption>LongCat-Image-Edit</figcaption>
+          <a href="./assets/render-longcat.png" aria-label="Enlarge LongCat-Image-Edit example"><img src="./assets/render-longcat.png" width="352" height="284" loading="lazy" alt="Several bars contain gray patches or altered labels."></a>
+        </figure>
+      </div>
+      <p class="demo-link"><a href="#interactive" data-demo-tab="demo-render">Compare labels drawn with and without the target value</a></p>
+    </article>
+    <article class="comparison" id="synth" aria-labelledby="synth-title">
+      <h3 id="synth-title">Contextual Synthesis</h3>
+      <p class="comparison-caption">Look below the trend lines in this income-inequality chart. CoReL draws a house with a rising chart. Qwen leaves the space empty, FireRed extends a gray shape across it, and LongCat fills it with text-like marks. The reference uses a person beside a display, another illustration that fits the topic.</p>
+      <div class="model-grid">
+        <figure>
+          <figcaption>Masked input</figcaption>
+          <a href="./assets/synth-input.png" aria-label="Enlarge Masked input example"><img src="./assets/synth-input.png" width="352" height="450" loading="lazy" alt="A gray rectangle covers an illustration below the plotted lines."></a>
+        </figure>
+        <figure class="model-output">
+          <figcaption>CoReL</figcaption>
+          <a href="./assets/synth-output.png" aria-label="Enlarge CoReL example"><img src="./assets/synth-output.png" width="352" height="450" loading="lazy" alt="A blue icon containing a house and a rising chart fills the gap."></a>
+        </figure>
+        <figure>
+          <figcaption>Reference</figcaption>
+          <a href="./assets/synth-reference.png" aria-label="Enlarge Reference example"><img src="./assets/synth-reference.png" width="352" height="450" loading="lazy" alt="A person beside a display illustrates the original chart."></a>
+        </figure>
+        <figure>
+          <figcaption>Qwen-Image-Edit-2511</figcaption>
+          <a href="./assets/synth-qwen.png" aria-label="Enlarge Qwen-Image-Edit-2511 example"><img src="./assets/synth-qwen.png" width="352" height="450" loading="lazy" alt="The lower part of the chart is left empty."></a>
+        </figure>
+        <figure>
+          <figcaption>FireRed-Image-Edit-1.1</figcaption>
+          <a href="./assets/synth-firered.png" aria-label="Enlarge FireRed-Image-Edit-1.1 example"><img src="./assets/synth-firered.png" width="352" height="450" loading="lazy" alt="An oversized gray shape replaces the missing illustration."></a>
+        </figure>
+        <figure>
+          <figcaption>LongCat-Image-Edit</figcaption>
+          <a href="./assets/synth-longcat.png" aria-label="Enlarge LongCat-Image-Edit example"><img src="./assets/synth-longcat.png" width="352" height="450" loading="lazy" alt="A gray box full of illegible text-like marks appears in place of the illustration."></a>
+        </figure>
+      </div>
+      <p class="demo-link"><a href="#interactive" data-demo-tab="demo-synth">Compare a reconstructed illustration with the original</a></p>
+    </article>
+    <p class="full-comparison"><a href="./assets/qualitative.png">Open the original comparison figure</a></p>
+  </section>
+  <section class="wrap paper-section" id="context-ablation" aria-labelledby="ablation-title">
+    <h2 id="ablation-title">What changes when we remove a clue?</h2>
+    <p class="section-description">In each version, we cover the same six squares representing +6% and change which clues remain visible. The blue outlines mark the region to compare.</p>
+    <figure class="paper-figure ablation">
+      <a href="./assets/context-ablation.png" aria-label="Enlarge the context ablation figure"><img src="./assets/context-ablation.png" width="3759" height="1554" loading="lazy" alt="Three versions of the same pictograph, showing masked inputs, CoReL outputs and Qwen-Edit outputs as numerical and visual cues are removed."></a>
+      <figcaption>
+        <ol class="ablation-findings" aria-label="Effects of removing different clues">
+          <li><img src="./assets/ablation-all-clues.png" width="144" height="95" alt="Six orange squares." loading="lazy"><strong>Keep all clues.</strong> CoReL draws six squares. The count and shape match the reference, though the color differs. Qwen-Edit leaves the gray mask.</li>
+          <li><img src="./assets/ablation-value-erased.png" width="144" height="95" alt="A dark block with a small label." loading="lazy"><strong>Erase the +6% label.</strong> The neighboring squares remain visible. CoReL fills the target with a labeled block and loses the six-unit count.</li>
+          <li><img src="./assets/ablation-pairs-erased.png" width="144" height="95" alt="A green circle." loading="lazy"><strong>Keep +6%, erase the square examples.</strong> With the +3% and +63% examples gone, CoReL draws a circle like the marks still visible on the right.</li>
+        </ol>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="wrap paper-section results" id="results" aria-labelledby="result-title">
+    <h2 id="result-title">Results on InfoContext-Bench</h2>
+    <p class="section-description">The two numerical tasks share 5,353 annotated regions across 712 images. Graphical completion covers 200 chart elements and 219 recognizable objects.</p>
+    <div class="mask-result">
+      <h3>What happens as more labels disappear?</h3>
+      <figure class="paper-figure mask-figure">
+        <a href="./assets/mask-scores.png" aria-label="Enlarge the numerical reasoning curve">
+          <picture>
+            <source media="(max-width: 520px)" srcset="./assets/mask-scores-mobile.png" width="1080" height="840">
+            <img src="./assets/mask-scores.png" width="2088" height="864" loading="lazy" alt="Micro score as the maximum number of masked labels rises from one to five. CoReL goes from 85.19 to 83.55 and Qwen3.6-27B goes from 82.05 to 61.20.">
+          </picture>
+        </a>
+        <figcaption>As the mask limit rises from one to five labels per chart, CoReL’s score drops by <strong>1.64 points</strong> and Qwen3.6-27B’s drops by <strong>20.85 points</strong>. The Micro score measures how close each prediction is to the original value, averaged across masked labels on a 0–100 scale.</figcaption>
+      </figure>
+      <details class="curve-data">
+        <summary>View exact scores for each mask limit</summary>
+        <table><thead><tr><th scope="col">Mask limit</th><th scope="col">CoReL</th><th scope="col">Qwen3.6-27B</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>85.19</td><td>82.05</td></tr>
+            <tr><th scope="row">2</th><td>84.31</td><td>71.70</td></tr>
+            <tr><th scope="row">3</th><td>83.90</td><td>66.91</td></tr>
+            <tr><th scope="row">4</th><td>83.81</td><td>62.86</td></tr>
+            <tr><th scope="row">5</th><td>83.55</td><td>61.20</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </div>
+    <h3 class="metric-heading">Image reconstruction</h3>
+    <div class="table-scroll" role="region" aria-label="Selected benchmark results" tabindex="0">
+      <table><caption class="sr-only">CoReL and the best evaluated open baseline for each selected metric</caption>
+        <thead><tr><th scope="col">Task &amp; setting</th><th scope="col">Metric</th><th scope="col">Open baseline</th><th scope="col" class="ours">CoReL</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Numerical Rendering<small>Context only</small></th><td>Readout score ↑</td><td><b>22.56</b><small>FireRed-Image-Edit-1.1</small></td><td class="ours">75.51</td></tr>
+          <tr><th scope="row">Contextual Synthesis<small>Structural targets</small></th><td>Crop MAE ↓</td><td><b>43.46</b><small>Qwen-Image-Edit-2511</small></td><td class="ours">20.26</td></tr>
+          <tr><th scope="row">Contextual Synthesis<small>Semantic targets</small></th><td>Crop FID ↓</td><td><b>235.33</b><small>LongCat-Image-Edit</small></td><td class="ours">118.70</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Each row shows the strongest evaluated open baseline for that metric. Arrows indicate whether higher or lower scores are better.</p>
+    <div class="transfer" id="transfer">
+      <h3>Transfer to Chart Question Answering</h3>
+      <p>With the same QA fine-tuning data and steps, both BAGEL and Qwen3.5-4B achieve higher accuracy on ChartGalaxy and EncQA after CoReL numerical-reasoning pretraining.</p>
+      <div class="table-scroll" role="region" aria-label="Chart QA gains in percentage points" tabindex="0"><table class="transfer-table"><caption>Accuracy gain over QA fine-tuning alone</caption><thead><tr><th scope="col">Backbone</th><th scope="col">ChartGalaxy</th><th scope="col">EncQA</th></tr></thead><tbody><tr><th scope="row">BAGEL</th><td>+2.00 pp</td><td>+9.48 pp</td></tr><tr><th scope="row">Qwen3.5-4B</th><td>+2.17 pp</td><td>+4.22 pp</td></tr></tbody></table></div>
+    </div>
+  </section>
+  <section class="wrap paper-section" id="interactive" aria-labelledby="interactive-title">
+    <h2 id="interactive-title">Interactive Examples</h2>
+    <p class="example-note">Reveal a hidden value or compare precomputed model outputs with the original charts.</p>
+    <div class="task-tabs" aria-label="Interactive examples by task" hidden>
+      <button type="button" data-panel="demo-reason"><span class="task-symbol numbers" aria-hidden="true">#</span>Numerical Reasoning</button>
+      <button type="button" data-panel="demo-render"><span class="task-symbol letter" aria-hidden="true">T</span>Numerical Rendering</button>
+      <button type="button" data-panel="demo-synth"><span class="task-symbol graphic" aria-hidden="true">◇</span>Contextual Synthesis</button>
+    </div>
+    <div class="demo-panel" id="demo-reason">
+      <div class="exhibit">
+        <div class="plot-card">
+          <div class="plot-kicker"><span class="legend-square" aria-hidden="true"></span>Numerical reasoning</div>
+          <h3>Where did leaf area grow?</h3>
+          <p class="plot-description">Increase in leaf area, 2000–2017 (%)</p>
+          <div class="bars" role="group" aria-label="Selected countries and regions">
+            <div class="plot-row target" style="--amount:100%"><span>China</span><div class="track"><i></i><b id="target-value">17.80%</b></div></div>
+            <div class="plot-row" style="--amount:62.36%"><span>India</span><div class="track"><i></i><b>11.10%</b></div></div>
+            <div class="plot-row" style="--amount:43.71%"><span>EU</span><div class="track"><i></i><b>7.78%</b></div></div>
+            <div class="plot-row" style="--amount:40.06%"><span>Canada</span><div class="track"><i></i><b>7.13%</b></div></div>
+            <div class="plot-row" style="--amount:37.19%"><span>Russia</span><div class="track"><i></i><b>6.62%</b></div></div>
+            <div class="plot-row" style="--amount:31.57%"><span>Australia</span><div class="track"><i></i><b>5.62%</b></div></div>
+            <div class="plot-row" style="--amount:25.56%"><span>U.S.</span><div class="track"><i></i><b>4.55%</b></div></div>
+            <div class="plot-row" style="--amount:22.87%"><span>Mexico</span><div class="track"><i></i><b>4.07%</b></div></div>
+            <img class="globe" src="./assets/leaf-globe.png" alt="" width="255" height="366">
+          </div>
+          <div class="plot-credit">Adapted from the <a href="./assets/teaser.png">paper teaser</a> · Statista / NASA MODIS</div>
+        </div>
+        <div class="exhibit-foot"><span id="plot-hint" aria-live="polite">China’s bar corresponds to 17.80%.</span><button id="reveal" type="button" hidden>Reveal value</button></div>
+      </div>
+    </div>
+    <div class="demo-panel" id="demo-render">
+      <div class="image-demo">
+        <h3>How does the target value change the label?</h3>
+        <fieldset class="demo-choices" id="render-choices" hidden>
+          <legend>Rendering condition</legend>
+          <label><input type="radio" name="render-view" value="mask" checked> Masked input</label>
+          <label><input type="radio" name="render-view" value="infer"> Context only</label>
+          <label><input type="radio" name="render-view" value="value"> Supply 75.8%</label>
+        </fieldset>
+        <figure class="render-view" id="demo-view-mask">
+          <div class="render-images">
+            <img class="render-chart" src="./assets/render-demo-mask.png" alt="Input infographic with a gray mask covering the orange label." loading="lazy">
+            <div class="label-detail"><span>Target label</span><img src="./assets/label-mask.png" alt="Gray box covering the target label." loading="lazy"></div>
+          </div>
+          <figcaption><strong>Masked input.</strong> The gray mask hides the percentage below the rightmost ring.</figcaption>
+        </figure>
+        <figure class="render-view" id="demo-view-infer">
+          <div class="render-images">
+            <img class="render-chart" src="./assets/render-demo-infer.png" alt="CoReL output that infers and renders 68.0 percent." loading="lazy">
+            <div class="label-detail"><span>Target label</span><img src="./assets/label-infer.png" alt="CoReL label reads 68,0 %." loading="lazy"></div>
+          </div>
+          <figcaption><strong>Context only.</strong> With the chart as context, CoReL renders 68.0%. The reference label is 75.8%.</figcaption>
+        </figure>
+        <figure class="render-view" id="demo-view-value">
+          <div class="render-images">
+            <img class="render-chart" src="./assets/render-demo-value.png" alt="CoReL output conditioned on the reference value of 75.8 percent." loading="lazy">
+            <div class="label-detail"><span>Target label</span><img src="./assets/label-value.png" alt="CoReL label reads 75,8 %." loading="lazy"></div>
+          </div>
+          <figcaption><strong>Value supplied.</strong> When given the value 75.8%, CoReL renders the correct label using the chart’s decimal comma and orange type.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="demo-panel" id="demo-synth">
+      <div class="image-demo">
+        <h3>What fills the gap in this charging-station chart?</h3>
+        <fieldset class="demo-choices" id="synth-choices" hidden>
+          <legend>Compare the masked chart with</legend>
+          <label><input type="radio" name="synth-view" value="output" checked> CoReL output</label>
+          <label><input type="radio" name="synth-view" value="reference"> Reference</label>
+        </fieldset>
+        <figure class="synth-figure">
+          <div class="synth-stage" id="synth-stage">
+            <img src="./assets/charge-mask.png" width="560" height="704" alt="Charging-station infographic with a gray rectangle masking the upper-right illustration." loading="lazy">
+            <img class="synth-overlay" id="synth-overlay" src="./assets/charge-output.png" data-output="./assets/charge-output.png" data-reference="./assets/charge-reference.png" width="560" height="704" alt="CoReL’s reconstructed illustration of charging equipment." loading="lazy">
+            <span class="wipe-line" aria-hidden="true" hidden></span>
+          </div>
+          <figcaption>The chart title gives CoReL a clue to the missing illustration. Compare its drawing with the original charging station.</figcaption>
+        </figure>
+        <div class="wipe-control" id="wipe-control" hidden>
+          <label for="synth-reveal">Drag to reveal the illustration</label>
+          <input id="synth-reveal" type="range" min="0" max="100" value="75" aria-controls="synth-stage">
+          <div class="range-ends" aria-hidden="true"><span>Masked input</span><span id="synth-end">CoReL output</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot-wrap">
+    <a class="brand" href="#top"><img src="./assets/mark.svg" alt="" width="21" height="21">CoReL</a>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+</body>
+</html>
