@@ -68,11 +68,15 @@ button, summary { cursor: pointer; color: inherit; font: inherit; }
 }
 .research-menu[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
 .research-menu nav {
-  position: absolute; z-index: 2; top: calc(100% + .75rem); right: 0; min-width: 10rem;
+  position: absolute; z-index: 2; top: calc(100% + .75rem); right: 0; width: min(16.5rem, 100vw - 2rem);
   padding: .35rem; background: #fff; border: 1px solid var(--line); border-radius: .65rem;
   box-shadow: 0 .6rem 1.5rem #23452b16;
 }
-.research-menu nav a { display: block; padding: .46rem .82rem; font-size: .92rem; text-decoration: none; }
+.research-menu nav a {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .1rem .8rem;
+  padding: .58rem .8rem; font-size: .92rem; font-weight: 550; text-decoration: none;
+}
+.research-menu nav small { color: var(--muted); font-size: .78rem; font-weight: 450; white-space: nowrap; }
 .research-menu nav a:hover { background: #edf4e9; border-radius: .4rem; }
 
 .publication { text-align: center; padding-top: clamp(.7rem, 1.5vw, 1.45rem); }
