@@ -1,7 +1,7 @@
 // Add each URL when its resource goes public.
-const arxivUrl = "";
+const paperUrl = "https://openreview.net/pdf?id=zzIy1nkiUn";
 const huggingFaceUrl = "";
-for (const [id, url] of [["paper-link", arxivUrl], ["hf-link", huggingFaceUrl]]) {
+for (const [id, url] of [["paper-link", paperUrl], ["hf-link", huggingFaceUrl]]) {
   if (!url) continue;
   const resource = document.getElementById(id);
   resource.href = url;
