@@ -138,3 +138,20 @@ updateSynthesis();
 stage.querySelector(".wipe-line").hidden = false;
 synthChoices.hidden = false;
 document.getElementById("wipe-control").hidden = false;
+
+const copyButton = document.getElementById("copy-bibtex");
+const copyLabel = copyButton.querySelector("span");
+const entry = document.getElementById("bibtex-entry");
+let resetCopyLabel;
+copyButton.hidden = false;
+copyButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(entry.textContent);
+    copyLabel.textContent = "Copied!";
+  } catch {
+    window.getSelection().selectAllChildren(entry);
+    copyLabel.textContent = "Copy manually";
+  }
+  clearTimeout(resetCopyLabel);
+  resetCopyLabel = setTimeout(() => { copyLabel.textContent = "Copy BibTeX"; }, 2500);
+});

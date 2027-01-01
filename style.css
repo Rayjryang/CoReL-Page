@@ -285,7 +285,16 @@ tbody .ours{font-family:var(--mono);font-size:1.06rem}
 .plot-kicker { color: var(--green); text-transform: uppercase; font-family: var(--mono); }
 .plot-card h3 { font: 500 1.9rem/1.1 var(--serif); }
 .section-description { margin-bottom: 1.45rem; }
-#interactive { padding-bottom: 3.6rem; }
+#citation { padding-bottom: 3.6rem; }
+.bibtex { background: white; border: 1px solid var(--line); border-radius: .8rem; }
+.bibtex-toolbar {
+  display: flex; align-items: center; justify-content: space-between; padding: .65rem 1rem;
+  background: #f4f8f1; border-radius: .8rem .8rem 0 0; border-bottom: 1px solid var(--line);
+  color: var(--green); font-size: .92rem;
+}
+#copy-bibtex { min-height: 2.15rem; font-size: .83rem; padding: .4rem .85rem; }
+.bibtex pre { margin: 0; padding: clamp(.9rem, 2vw, 1.35rem); white-space: pre-wrap; overflow-wrap: anywhere; }
+.bibtex code { font: .88rem/1.65 var(--mono); }
 .example-note { margin: -.45rem auto 1.15rem; color: var(--muted); font-size: .96rem; text-align: center; text-wrap: balance; }
 .results table { background: #fff; }
 .transfer { margin: 2.3rem auto 0; }
@@ -302,6 +311,11 @@ footer { border-top: 1px solid var(--line); background: #eef4e9; }
   .page-nav { gap: 1rem; }
   .research-menu { padding-left: 1rem; }
   .institutions { gap: 1.3rem; }
+}
+@media (max-width: 710px) {
+  .button { padding-inline: .65rem; }
+  .citation-link span { display: none; }
+  .actions .citation-link { width: 2.65rem; padding-inline: 0; }
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 2rem); }
@@ -323,6 +337,7 @@ footer { border-top: 1px solid var(--line); background: #eef4e9; }
   .institutions span { font-size: .78rem; }
   .author-note { font-size: .76rem; text-wrap: balance; }
   .video-link { display: none; }
+  .bibtex code { font-size: .81rem; }
   .actions { gap: .45rem; margin-top: .9rem; }
   .button { padding: .48rem .78rem; font-size: .85rem; gap: .4rem; }
   .pending { display: grid; grid-template-columns: auto auto; gap: .05rem .35rem; padding-block: .38rem; }
@@ -351,6 +366,10 @@ footer { border-top: 1px solid var(--line); background: #eef4e9; }
   .actions { column-gap: .32rem; }
   .institutions { column-gap: .7rem; }
   .institutions span { font-size: .78rem; }
+}
+@media (max-width: 365px) {
+  .actions { margin-inline: -.5rem; }
+  .actions .button:not(.citation-link) { padding-inline: .38rem; font-size: .8rem; column-gap: .24rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

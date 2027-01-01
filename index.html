@@ -10,8 +10,8 @@
   <meta property="og:description" content="Accepted at ICLR 2027. CoReL trains models to read and draw charts by reconstructing missing elements from context.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
-  <link rel="stylesheet" href="./style.css?v=video">
-  <script src="./page.js?v=video" defer></script>
+  <link rel="stylesheet" href="./style.css?v=citation">
+  <script src="./page.js?v=citation" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -66,6 +66,12 @@
           Video <small>2:17</small>
         </button>
         <a class="button pending" id="hf-link" role="link" aria-disabled="true"><span class="hug" aria-hidden="true">🤗</span> Hugging Face Dataset <small>Coming soon</small></a>
+        <a class="button resource-ready citation-link" href="#citation" aria-label="Cite this paper" title="Cite this paper">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M2 5h9v8c0 4-3 7-8 7v-3c3 0 4-1.5 4-3H2zm11 0h9v8c0 4-3 7-8 7v-3c3 0 4-1.5 4-3h-5z"/>
+          </svg>
+          <span>Cite</span>
+        </a>
       </div>
     </div>
   </header>
@@ -329,6 +335,30 @@
           <div class="range-ends" aria-hidden="true"><span>Masked input</span><span id="synth-end">CoReL output</span></div>
         </div>
       </div>
+    </div>
+  </section>
+  <section class="wrap paper-section" id="citation" aria-labelledby="citation-title">
+    <h2 id="citation-title">Citation</h2>
+    <div class="bibtex">
+      <div class="bibtex-toolbar">
+        <strong>BibTeX</strong>
+        <button class="button resource-ready" id="copy-bibtex" type="button" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="8" y="8" width="13" height="13" rx="2"/>
+            <path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/>
+          </svg>
+          <span aria-live="polite">Copy BibTeX</span>
+        </button>
+      </div>
+      <pre><code id="bibtex-entry">@misc{yang2026infographicsvisuallanguagelearning,
+  title={Infographics as a Visual Language: Learning through Context and Reconstruction},
+  author={Jinrui Yang and Xueqing Deng and Yuanze Lin and Zhuohao Li and Steve Yves and Cihang Xie and Yuyin Zhou and Yu Tian},
+  year={2026},
+  eprint={2612.48212},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.48212},
+}</code></pre>
     </div>
   </section>
 </main>
