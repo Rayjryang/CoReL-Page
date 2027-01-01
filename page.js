@@ -1,15 +1,3 @@
-// Add each URL when its resource goes public.
-const paperUrl = "https://openreview.net/pdf?id=zzIy1nkiUn";
-const huggingFaceUrl = "";
-for (const [id, url] of [["paper-link", paperUrl], ["hf-link", huggingFaceUrl]]) {
-  if (!url) continue;
-  const resource = document.getElementById(id);
-  resource.href = url;
-  resource.removeAttribute("aria-disabled");
-  resource.classList.replace("pending", "resource-ready");
-  resource.querySelector("small").hidden = true;
-}
-
 const researchMenu = document.querySelector(".research-menu");
 document.addEventListener("click", event => {
   if (!researchMenu.contains(event.target)) researchMenu.open = false;
@@ -23,11 +11,10 @@ researchMenu.addEventListener("keydown", event => {
 
 const video = document.getElementById("overview-video");
 const playButton = document.querySelector(".play-overview");
-const videoLink = document.querySelector(".video-link");
 if (video.canPlayType("video/mp4")) {
   video.controls = false;
-  playButton.hidden = videoLink.hidden = false;
-  const playOverview = () => {
+  playButton.hidden = false;
+  playButton.addEventListener("click", () => {
     const bounds = video.getBoundingClientRect();
     if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
       video.scrollIntoView({ block: "center" });
@@ -41,9 +28,7 @@ if (video.canPlayType("video/mp4")) {
         playButton.hidden = false;
       }
     });
-  };
-  playButton.addEventListener("click", playOverview);
-  videoLink.addEventListener("click", playOverview);
+  });
 }
 
 const reveal = document.getElementById("reveal");
