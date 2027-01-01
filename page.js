@@ -21,51 +21,29 @@ researchMenu.addEventListener("keydown", event => {
   }
 });
 
-const overview = document.querySelector(".overview");
-const tasks = Array.from(overview.querySelectorAll("[data-task]"));
-const replay = document.getElementById("replay");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let stepTimer;
-let overviewObserver;
-
-function setReconstruction(button, shown) {
-  button.setAttribute("aria-pressed", String(shown));
-  for (const region of overview.querySelectorAll('[data-target="' + button.dataset.task + '"]')) {
-    region.classList.toggle("covered", !shown);
-  }
-}
-
-function stopSequence() {
-  overviewObserver?.disconnect();
-  clearTimeout(stepTimer);
-}
-
-function playSequence() {
-  stopSequence();
-  for (const task of tasks) setReconstruction(task, false);
-  let next = 0;
-  function revealNext() {
-    setReconstruction(tasks[next], true);
-    next += 1;
-    if (next < tasks.length) stepTimer = setTimeout(revealNext, 950);
-  }
-  stepTimer = setTimeout(revealNext, 850);
-}
-
-for (const task of tasks) {
-  task.disabled = false;
-  task.addEventListener("click", () => {
-    stopSequence();
-    setReconstruction(task, task.getAttribute("aria-pressed") !== "true");
-  });
-}
-replay.hidden = false;
-replay.addEventListener("click", playSequence);
-if (!reducedMotion.matches && "IntersectionObserver" in window) {
-  overviewObserver = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.intersectionRatio >= 0.5)) playSequence();
-  }, { threshold: 0.5 });
-  overviewObserver.observe(document.getElementById("chart-stage"));
+const video = document.getElementById("overview-video");
+const playButton = document.querySelector(".play-overview");
+const videoLink = document.querySelector(".video-link");
+if (video.canPlayType("video/mp4")) {
+  video.controls = false;
+  playButton.hidden = videoLink.hidden = false;
+  const playOverview = () => {
+    const bounds = video.getBoundingClientRect();
+    if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+      video.scrollIntoView({ block: "center" });
+    }
+    playButton.hidden = true;
+    video.controls = true;
+    video.focus({ preventScroll: true });
+    video.play().catch(() => {
+      if (video.paused && !video.error) {
+        video.controls = false;
+        playButton.hidden = false;
+      }
+    });
+  };
+  playButton.addEventListener("click", playOverview);
+  videoLink.addEventListener("click", playOverview);
 }
 
 const reveal = document.getElementById("reveal");
@@ -123,9 +101,6 @@ for (const tabList of document.querySelectorAll(".task-tabs")) {
 for (const link of document.querySelectorAll("[data-demo-tab]")) {
   link.addEventListener("click", () => {
     document.getElementById("tab-" + link.dataset.demoTab).click();
-    if (link.dataset.renderView) {
-      renderRadios.find(radio => radio.value === link.dataset.renderView).click();
-    }
   });
 }
 

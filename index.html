@@ -10,8 +10,8 @@
   <meta property="og:description" content="Accepted at ICLR 2027. CoReL trains models to read and draw charts by reconstructing missing elements from context.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./page.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=video">
+  <script src="./page.js?v=video" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -61,57 +61,24 @@
       <div class="actions">
         <!-- Activate each resource by setting its URL in page.js. -->
         <a class="button pending" id="paper-link" role="link" aria-disabled="true"><span class="paper-icon" aria-hidden="true"></span>Paper <small>Coming soon</small></a>
+        <button class="button resource-ready video-link" type="button" aria-controls="overview-video" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg>
+          Video <small>2:17</small>
+        </button>
         <a class="button pending" id="hf-link" role="link" aria-disabled="true"><span class="hug" aria-hidden="true">🤗</span> Hugging Face Dataset <small>Coming soon</small></a>
       </div>
     </div>
   </header>
-  <figure class="wrap overview" aria-labelledby="overview-title">
-    <div class="chart-stage" id="chart-stage">
-      <img width="960" height="684" src="./assets/leaf-area.png" fetchpriority="high" alt="Increase in leaf area by country from 2000 to 2017. The chart pairs green bars with percentages and shows a globe sprouting leaves.">
-      <span class="chart-target china" data-target="reason" aria-hidden="true"></span>
-      <span class="chart-target australia" data-target="render" aria-hidden="true"></span>
-      <span class="chart-target mexico" data-target="synth" aria-hidden="true"></span>
-      <span class="chart-target planet" data-target="synth" aria-hidden="true"></span>
-    </div>
-    <figcaption>
-      <div class="overview-heading">
-        <h2 id="overview-title">One chart, three tasks</h2>
-        <button id="replay" type="button" hidden><span aria-hidden="true">↻</span> Replay</button>
-      </div>
-      <div class="reconstructions" role="group" aria-label="Show or hide the reconstructed chart elements">
-        <button type="button" data-task="reason" aria-pressed="true" aria-controls="chart-stage" disabled>
-          <span class="task-symbol numbers" aria-hidden="true">#</span>
-          <span><strong>Numerical Reasoning</strong>Infer China’s missing value, <b>17.80%</b>, by comparing its bar with the labeled bars.</span>
-        </button>
-        <button type="button" data-task="render" aria-pressed="true" aria-controls="chart-stage" disabled>
-          <span class="task-symbol letter" aria-hidden="true">T</span>
-          <span><strong>Numerical Rendering</strong>Draw <b>5.62%</b> beside Australia’s bar, matching the other labels’ typeface, size, and color.</span>
-        </button>
-        <button type="button" data-task="synth" aria-pressed="true" aria-controls="chart-stage" disabled>
-          <span class="task-symbol graphic" aria-hidden="true">◇</span>
-          <span><strong>Contextual Synthesis</strong>Use <b>4.07%</b> to set the length of Mexico’s bar and the title to choose a fitting illustration.</span>
-        </button>
-      </div>
-      <a class="figure-link" href="./assets/teaser.png">View the paper figure <span aria-hidden="true">↗</span></a>
-    </figcaption>
-  </figure>
-  <section class="wrap motivation" aria-labelledby="motivation-title">
-    <h2 id="motivation-title">Why hide parts of a chart?</h2>
-    <div class="findings">
-      <div>
-        <h3>81%</h3>
-        <p>of the 1,250 human-labeled ChartQA test questions could be answered by reading the text alone, according to <a href="https://arxiv.org/abs/2508.04650">EncQA</a>.</p>
-      </div>
-      <div>
-        <h3>68.0% <span>≠</span> 75.8%</h3>
-        <p>A label can look right and still be wrong. In <a href="#interactive" data-demo-tab="demo-render" data-render-view="infer">this example</a>, CoReL matches the orange type but writes 68.0% where the chart says 75.8%.</p>
-      </div>
-      <div>
-        <h3>+9.48 <span>pp</span></h3>
-        <p>On <a href="#transfer">EncQA</a>, BAGEL answered more questions correctly after learning to infer missing values. Both runs used the same fine-tuning data and steps.</p>
-      </div>
-    </div>
-  </section>
+  <div class="wrap project-video">
+    <video id="overview-video" width="1920" height="1080" controls playsinline preload="none"
+           poster="./assets/corel-overview.png" aria-label="CoReL overview and experiments">
+      <source src="./assets/CoReL-Project-Page.mp4" type="video/mp4">
+      <a href="./assets/CoReL-Project-Page.mp4">Watch the CoReL overview (MP4)</a>
+    </video>
+    <button class="play-overview" type="button" aria-controls="overview-video" aria-label="Play CoReL overview, 2 minutes 17 seconds" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.9a1 1 0 0 1 1.52-.85l11.4 7.1a1 1 0 0 1 0 1.7l-11.4 7.1A1 1 0 0 1 7 19.1Z"/></svg>
+    </button>
+  </div>
   <section class="wrap paper-section" id="abstract" aria-labelledby="abstract-title">
     <h2 id="abstract-title">Abstract</h2>
     <div class="prose">
