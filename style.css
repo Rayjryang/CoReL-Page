@@ -348,9 +348,6 @@ footer { border-top: 1px solid var(--line); background: #eef4e9; }
   .track { width: calc(100% - 3rem); }
   .globe { width: 4.3rem; }
 }
-@media (max-width: 490px) {
-  .dataset-label { display: none; }
-}
 @media (max-width: 425px) {
   .actions { column-gap: .32rem; }
   .actions .button:not(.citation-link) { padding-inline: .45rem; column-gap: .28rem; }
